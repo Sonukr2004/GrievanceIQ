@@ -1,0 +1,162 @@
+{
+  "source": "18 authored multilingual fixtures, pending independent human adequacy review",
+  "mode": "lid_only",
+  "language_accuracy": {
+    "en": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "hi": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "kn": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "ta": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "te": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "hinglish": {
+      "n": 3,
+      "accuracy": 1.0
+    }
+  },
+  "latency_ms": {
+    "p50": 0.07690550000916119,
+    "p95": 22.73465050004684
+  },
+  "cases": [
+    {
+      "case": 1,
+      "language": "en",
+      "detected": "en",
+      "lid_source": "lingua",
+      "latency_ms": 18.137407000040184
+    },
+    {
+      "case": 2,
+      "language": "en",
+      "detected": "en",
+      "lid_source": "lingua",
+      "latency_ms": 0.1805209999474755
+    },
+    {
+      "case": 3,
+      "language": "en",
+      "detected": "en",
+      "lid_source": "lingua",
+      "latency_ms": 0.10681200001272373
+    },
+    {
+      "case": 4,
+      "language": "hi",
+      "detected": "hi",
+      "lid_source": "lingua",
+      "latency_ms": 48.78569700008484
+    },
+    {
+      "case": 5,
+      "language": "hi",
+      "detected": "hi",
+      "lid_source": "lingua",
+      "latency_ms": 0.5428750000646687
+    },
+    {
+      "case": 6,
+      "language": "hi",
+      "detected": "hi",
+      "lid_source": "lingua",
+      "latency_ms": 0.46407600007114524
+    },
+    {
+      "case": 7,
+      "language": "kn",
+      "detected": "kn",
+      "lid_source": "unicode_kannada_script",
+      "latency_ms": 0.01547900001241942
+    },
+    {
+      "case": 8,
+      "language": "kn",
+      "detected": "kn",
+      "lid_source": "unicode_kannada_script",
+      "latency_ms": 0.007865000043238979
+    },
+    {
+      "case": 9,
+      "language": "kn",
+      "detected": "kn",
+      "lid_source": "unicode_kannada_script",
+      "latency_ms": 0.00580100004299311
+    },
+    {
+      "case": 10,
+      "language": "ta",
+      "detected": "ta",
+      "lid_source": "lingua",
+      "latency_ms": 0.1691090001258999
+    },
+    {
+      "case": 11,
+      "language": "ta",
+      "detected": "ta",
+      "lid_source": "lingua",
+      "latency_ms": 0.0854219999837369
+    },
+    {
+      "case": 12,
+      "language": "ta",
+      "detected": "ta",
+      "lid_source": "lingua",
+      "latency_ms": 0.08376899995710119
+    },
+    {
+      "case": 13,
+      "language": "te",
+      "detected": "te",
+      "lid_source": "lingua",
+      "latency_ms": 0.07004200006122119
+    },
+    {
+      "case": 14,
+      "language": "te",
+      "detected": "te",
+      "lid_source": "lingua",
+      "latency_ms": 0.03893300004165212
+    },
+    {
+      "case": 15,
+      "language": "te",
+      "detected": "te",
+      "lid_source": "lingua",
+      "latency_ms": 0.03840299996227259
+    },
+    {
+      "case": 16,
+      "language": "hinglish",
+      "detected": "hinglish",
+      "lid_source": "romanized_hint",
+      "latency_ms": 0.014627000155087444
+    },
+    {
+      "case": 17,
+      "language": "hinglish",
+      "detected": "hinglish",
+      "lid_source": "romanized_hint",
+      "latency_ms": 0.008014999821170932
+    },
+    {
+      "case": 18,
+      "language": "hinglish",
+      "detected": "hinglish",
+      "lid_source": "romanized_hint",
+      "latency_ms": 0.006642000016654492
+    }
+  ]
+}

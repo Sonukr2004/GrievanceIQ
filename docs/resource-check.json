@@ -1,0 +1,194 @@
+{
+  "nandi": {
+    "url": "https://huggingface.co/api/datasets/LatentAILabs/nandi-grievance-synthetic",
+    "status": 200,
+    "revision": "cf76fd674a7bf03c770a92eaca0e81825cb949fc",
+    "gated": false,
+    "license": "apache-2.0",
+    "files": [
+      ".gitattributes",
+      "LICENSE",
+      "README.md",
+      "categories.json",
+      "test.jsonl",
+      "train.jsonl"
+    ]
+  },
+  "bitext": {
+    "url": "https://huggingface.co/api/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "status": 200,
+    "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+    "gated": false,
+    "license": "cdla-sharing-1.0",
+    "files": [
+      ".gitattributes",
+      "Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv",
+      "README.md"
+    ]
+  },
+  "sentiment": {
+    "url": "https://huggingface.co/api/datasets/ai4bharat/IndicSentiment",
+    "status": 200,
+    "revision": "dc8f3f66886531c6897fedffca1e938a68fc5013",
+    "gated": false,
+    "license": null,
+    "files": [
+      ".gitattributes",
+      ".gitignore",
+      "IndicSentiment.py",
+      "README.md",
+      "data/compile.py",
+      "data/metadata.tsv",
+      "data/test/as.json",
+      "data/test/bd.json",
+      "data/test/bn.json",
+      "data/test/gu.json",
+      "data/test/hi.json",
+      "data/test/kn.json",
+      "data/test/ml.json",
+      "data/test/mr.json",
+      "data/test/or.json",
+      "data/test/pa.json",
+      "data/test/ta.json",
+      "data/test/te.json",
+      "data/test/ur.json",
+      "data/validation/as.json",
+      "data/validation/bd.json",
+      "data/validation/bn.json",
+      "data/validation/gu.json",
+      "data/validation/hi.json",
+      "data/validation/kn.json",
+      "data/validation/ml.json",
+      "data/validation/mr.json",
+      "data/validation/or.json",
+      "data/validation/pa.json",
+      "data/validation/ta.json",
+      "data/validation/te.json",
+      "data/validation/ur.json"
+    ]
+  },
+  "it2": {
+    "url": "https://huggingface.co/api/models/ai4bharat/indictrans2-indic-en-dist-200M",
+    "repo": "ai4bharat/indictrans2-indic-en-dist-200M",
+    "revision": "d66a2122ad6d28184f3dc3797b652bd80ae3f65f",
+    "gated": "auto",
+    "license": "mit",
+    "weight_http": 401,
+    "weight_filename": "model.safetensors"
+  },
+  "reverse": {
+    "url": "https://huggingface.co/api/models/ai4bharat/indictrans2-en-indic-dist-200M",
+    "repo": "ai4bharat/indictrans2-en-indic-dist-200M",
+    "revision": "2cfd0a20057756d756bf3e53528f492afc52f91a",
+    "gated": "auto",
+    "license": "mit",
+    "weight_http": 401,
+    "weight_filename": "model.safetensors"
+  },
+  "distilbert": {
+    "url": "https://huggingface.co/api/models/distilbert/distilbert-base-uncased",
+    "repo": "distilbert/distilbert-base-uncased",
+    "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+    "gated": false,
+    "license": "apache-2.0",
+    "weight_http": 206,
+    "weight_filename": "model.safetensors"
+  },
+  "flan": {
+    "url": "https://huggingface.co/api/models/google/flan-t5-base",
+    "repo": "google/flan-t5-base",
+    "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+    "gated": false,
+    "license": "apache-2.0",
+    "weight_http": 206,
+    "weight_filename": "model.safetensors"
+  },
+  "lid": {
+    "url": "https://github.com/ai4bharat/IndicLID",
+    "status": 200,
+    "revision": null,
+    "gated": null,
+    "license": null,
+    "files": []
+  },
+  "xlit": {
+    "url": "https://github.com/AI4Bharat/IndicXlit",
+    "status": 200,
+    "revision": null,
+    "gated": null,
+    "license": null,
+    "files": []
+  },
+  "cfpb": {
+    "url": "https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/",
+    "status": 200,
+    "revision": null,
+    "gated": null,
+    "license": null,
+    "files": []
+  },
+  "nllb": {
+    "url": "https://huggingface.co/api/models/facebook/nllb-200-distilled-600M",
+    "repo": "facebook/nllb-200-distilled-600M",
+    "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "gated": false,
+    "license": "cc-by-nc-4.0",
+    "weight_http": 206,
+    "weight_filename": "pytorch_model.bin"
+  },
+  "sentiment_model": {
+    "url": "https://huggingface.co/api/models/cardiffnlp/twitter-roberta-base-sentiment-latest",
+    "repo": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+    "revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7",
+    "gated": false,
+    "license": "cc-by-4.0",
+    "weight_http": 206,
+    "weight_filename": "pytorch_model.bin"
+  },
+  "ner_model": {
+    "url": "https://huggingface.co/api/models/dslim/bert-base-NER",
+    "repo": "dslim/bert-base-NER",
+    "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
+    "gated": false,
+    "license": "mit",
+    "weight_http": 206,
+    "weight_filename": "model.safetensors"
+  },
+  "duplicates_model": {
+    "url": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2",
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "gated": false,
+    "license": "apache-2.0",
+    "weight_http": 206,
+    "weight_filename": "model.safetensors"
+  },
+  "nllb_onnx": {
+    "repo": "Xenova/nllb-200-distilled-600M",
+    "revision": "261c31d1a5732c67cdd16d80e8d6088507c7ccea",
+    "license": "cc-by-nc-4.0 (upstream NLLB)",
+    "files": [
+      "onnx/encoder_model_quantized.onnx",
+      "onnx/decoder_model_merged_quantized.onnx"
+    ]
+  },
+  "ner_onnx": {
+    "repo": "Xenova/bert-base-NER",
+    "revision": "8e892123e8b7c2c0c2bd1dcb598b7d244c4e53aa",
+    "weight_filename": "onnx/model_quantized.onnx"
+  },
+  "sentiment_onnx": {
+    "repo": "Xenova/twitter-roberta-base-sentiment-latest",
+    "revision": "f3ec4d0925f90c3ca7ee7814f52d6ee7cf180445",
+    "weight_filename": "onnx/model_quantized.onnx"
+  },
+  "nllb_ct2": {
+    "repo": "JustFrederik/nllb-200-distilled-600M-ct2-int8",
+    "revision": "302d78f00e6fdb50a1064059df7c392b735e9d05",
+    "license": "cc-by-nc-4.0 (upstream NLLB)",
+    "files": [
+      "model.bin",
+      "shared_vocabulary.txt"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+torch==2.7.1
+transformers==4.51.3
+sentencepiece==0.2.0
+IndicTransToolkit==1.1.1
+lingua-language-detector==2.1.1
+sentence-transformers==4.1.0
+sacrebleu==2.5.1
+accelerate==1.7.0
+onnxruntime==1.22.0
+ctranslate2==4.6.0

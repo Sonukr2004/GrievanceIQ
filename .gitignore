@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+.next/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Datasets
+data/raw/
+data/processed/
+datasets/
+
+# Trained models and checkpoints
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.safetensors
+*.onnx
+checkpoints/
+model_cache/
+.cache/
+
+# Training logs
+runs/
+wandb/
+logs/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Project artifacts
+ml/artifacts/

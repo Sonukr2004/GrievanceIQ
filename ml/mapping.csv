@@ -1,0 +1,22 @@
+source,original_label,sector,category,filter,reason
+nandi,bank.kyc_freeze,banking,ACCOUNT_ACCESS,,Account explicitly restricted for KYC
+nandi,bank.digital_banking,banking,FAILED_TRANSFER,transfer|upi|imps|neft,Keep transfer-related cases
+nandi,bank.fraud_unauthorised_txn,banking,UNAUTHORIZED_TRANSACTION,,Fraud group maps to unauthorized activity
+nandi,bank.atm_debit_card,banking,ATM_FAILURE,\batm\b,Exclude generic debit-card-only cases
+nandi,bank.credit_card,banking,CARD_ISSUE,,Credit card service issue
+nandi,bank.other,banking,OTHER,,Source miscellaneous category
+nandi,tel.broadband_internet,telecom,INTERNET_OUTAGE,outage|not working|disconnected|no internet|down,Keep outage-like reports
+nandi,tel.network_coverage,telecom,NETWORK_ISSUE,,Network and coverage issues
+nandi,tel.billing_recharge,telecom,RECHARGE_FAILURE,(recharge|top.up).{0,50}(fail|not|pending),Restrict report to failed recharge wording
+nandi,tel.billing_recharge,telecom,BILLING_ISSUE,bill|overcharg,Keep billing-related remainder
+nandi,tel.other,telecom,OTHER,,Source miscellaneous category
+nandi,con.ecommerce,ecommerce,DAMAGED_PRODUCT,damaged|broken|cracked,Weak labeling from damaged-item language
+nandi,con.ecommerce,ecommerce,WRONG_PRODUCT,wrong (item|product|size)|different (item|product),Weak labeling from wrong-item language
+nandi,con.ecommerce,ecommerce,REFUND_DELAY,refund.{0,40}(delay|pending|not|still)|still.{0,20}refund,Weak labeling from refund-delay language
+nandi,con.ecommerce,ecommerce,DELIVERY_DELAY,delivery.{0,35}(late|delay|not)|delay.{0,20}deliver,Weak labeling from shipment delay language
+nandi,con.ecommerce,ecommerce,MISSING_ORDER,never arrived|missing order|did not receive|not received,Weak labeling from nonreceipt language
+nandi,con.ecommerce,ecommerce,DUPLICATE_CHARGE,charged twice|double charge|duplicate charge,Weak labeling from duplicate billing language
+nandi,con.ecommerce,ecommerce,OTHER,,Remaining broad e-commerce group
+bitext,payment_issue,ecommerce,PAYMENT_FAILURE,fail|declined|unsuccessful,Exclude generic payment inquiries
+bitext,get_refund,ecommerce,RETURN_REQUEST,return.{0,20}(item|product|order),Retain explicit product returns
+bitext,track_refund,ecommerce,REFUND_DELAY,still|delay|late|not received,Exclude generic refund tracking

@@ -1,0 +1,8 @@
+.git
+.env
+.venv
+frontend/node_modules
+frontend/dist
+data
+ml/artifacts
+**/__pycache__

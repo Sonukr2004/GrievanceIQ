@@ -1,0 +1,43 @@
+x-runtime: &runtime
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+    args:
+      INSTALL_MODELS: ${INSTALL_MODELS:-true}
+  env_file: .env
+  environment:
+    MONGODB_URI: mongodb://mongo:27017
+    MODEL_DIR: /app/ml/artifacts
+    HF_HOME: /model-cache
+  volumes:
+    - ./ml/artifacts:/app/ml/artifacts:ro
+    - model_cache:/model-cache
+  depends_on:
+    mongo:
+      condition: service_healthy
+services:
+  mongo:
+    image: mongo:7.0
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping:1})"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  api:
+    <<: *runtime
+    ports:
+      - "127.0.0.1:8000:8000"
+  worker:
+    <<: *runtime
+    command: ["python", "-m", "backend.app.worker"]
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:5173:80"
+volumes:
+  mongo_data:
+  model_cache:

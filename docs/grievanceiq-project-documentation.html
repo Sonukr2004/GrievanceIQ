@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>GrievanceIQ Project Documentation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="grievanceiq-print.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">GrievanceIQ Project Documentation</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#grievanceiq" id="toc-grievanceiq">GrievanceIQ</a>
+<ul>
+<li><a href="#multilingual-consumer-grievance-management-system"
+id="toc-multilingual-consumer-grievance-management-system">Multilingual
+Consumer Grievance Management System</a></li>
+<li><a href="#abstract" id="toc-abstract">1. Abstract</a></li>
+<li><a href="#problem-statement" id="toc-problem-statement">2. Problem
+Statement</a></li>
+<li><a href="#proposed-solution" id="toc-proposed-solution">3. Proposed
+Solution</a></li>
+<li><a href="#objectives" id="toc-objectives">4. Objectives</a></li>
+<li><a href="#scope" id="toc-scope">5. Scope</a>
+<ul>
+<li><a href="#included" id="toc-included">Included</a></li>
+<li><a href="#not-included" id="toc-not-included">Not Included</a></li>
+</ul></li>
+<li><a href="#roles-and-use-cases" id="toc-roles-and-use-cases">6. Roles
+and Use Cases</a></li>
+<li><a href="#system-architecture" id="toc-system-architecture">7.
+System Architecture</a>
+<ul>
+<li><a href="#submission-path" id="toc-submission-path">Submission
+Path</a></li>
+<li><a href="#analysis-path" id="toc-analysis-path">Analysis
+Path</a></li>
+</ul></li>
+<li><a href="#technology-stack" id="toc-technology-stack">8. Technology
+Stack</a>
+<ul>
+<li><a href="#frontend" id="toc-frontend">Frontend</a></li>
+<li><a href="#backend" id="toc-backend">Backend</a></li>
+<li><a href="#nlp-and-machine-learning"
+id="toc-nlp-and-machine-learning">NLP and Machine Learning</a></li>
+</ul></li>
+<li><a href="#nlp-pipeline" id="toc-nlp-pipeline">9. NLP
+Pipeline</a></li>
+<li><a href="#text-normalization" id="toc-text-normalization">10. Text
+Normalization</a></li>
+<li><a href="#language-detection" id="toc-language-detection">11.
+Language Detection</a>
+<ul>
+<li><a href="#supported-languages"
+id="toc-supported-languages">Supported Languages</a></li>
+<li><a href="#detection-methods" id="toc-detection-methods">Detection
+Methods</a></li>
+</ul></li>
+<li><a href="#machine-translation" id="toc-machine-translation">12.
+Machine Translation</a>
+<ul>
+<li><a href="#translation-process"
+id="toc-translation-process">Translation Process</a></li>
+<li><a href="#design-advantage" id="toc-design-advantage">Design
+Advantage</a></li>
+</ul></li>
+<li><a href="#hinglish-handling" id="toc-hinglish-handling">13. Hinglish
+Handling</a></li>
+<li><a href="#organization-linking" id="toc-organization-linking">14.
+Organization Linking</a></li>
+<li><a href="#sector-and-category-classification"
+id="toc-sector-and-category-classification">15. Sector and Category
+Classification</a>
+<ul>
+<li><a href="#e-commerce-categories"
+id="toc-e-commerce-categories">E-Commerce Categories</a></li>
+<li><a href="#banking-categories" id="toc-banking-categories">Banking
+Categories</a></li>
+<li><a href="#telecom-categories" id="toc-telecom-categories">Telecom
+Categories</a></li>
+<li><a href="#utilities-categories"
+id="toc-utilities-categories">Utilities Categories</a></li>
+</ul></li>
+<li><a href="#sentiment-analysis" id="toc-sentiment-analysis">16.
+Sentiment Analysis</a></li>
+<li><a href="#priority-classification"
+id="toc-priority-classification">17. Priority Classification</a></li>
+<li><a href="#named-entity-recognition"
+id="toc-named-entity-recognition">18. Named Entity Recognition</a></li>
+<li><a href="#semantic-duplicate-detection"
+id="toc-semantic-duplicate-detection">19. Semantic Duplicate
+Detection</a>
+<ul>
+<li><a href="#process" id="toc-process">Process</a></li>
+</ul></li>
+<li><a href="#human-in-the-loop-review"
+id="toc-human-in-the-loop-review">20. Human-in-the-Loop Review</a></li>
+<li><a href="#ticket-lifecycle" id="toc-ticket-lifecycle">21. Ticket
+Lifecycle</a></li>
+<li><a href="#complaint-status-and-sla"
+id="toc-complaint-status-and-sla">22. Complaint Status and SLA</a></li>
+<li><a href="#authentication-and-authorization"
+id="toc-authentication-and-authorization">23. Authentication and
+Authorization</a>
+<ul>
+<li><a href="#authentication"
+id="toc-authentication">Authentication</a></li>
+<li><a href="#authorization"
+id="toc-authorization">Authorization</a></li>
+</ul></li>
+<li><a href="#security-measures" id="toc-security-measures">24. Security
+Measures</a></li>
+<li><a href="#database-design" id="toc-database-design">25. Database
+Design</a>
+<ul>
+<li><a href="#important-ticket-fields"
+id="toc-important-ticket-fields">Important Ticket Fields</a></li>
+</ul></li>
+<li><a href="#complete-api-areas" id="toc-complete-api-areas">26.
+Complete API Areas</a>
+<ul>
+<li><a href="#authentication-1"
+id="toc-authentication-1">Authentication</a></li>
+<li><a href="#tickets" id="toc-tickets">Tickets</a></li>
+<li><a href="#administration"
+id="toc-administration">Administration</a></li>
+</ul></li>
+<li><a href="#frontend-user-experience"
+id="toc-frontend-user-experience">27. Frontend User Experience</a>
+<ul>
+<li><a href="#citizen-workspace" id="toc-citizen-workspace">Citizen
+Workspace</a></li>
+<li><a href="#central-workspace" id="toc-central-workspace">Central
+Workspace</a></li>
+<li><a href="#organization-workspace"
+id="toc-organization-workspace">Organization Workspace</a></li>
+<li><a href="#agent-workspace" id="toc-agent-workspace">Agent
+Workspace</a></li>
+</ul></li>
+<li><a href="#testing-strategy" id="toc-testing-strategy">28. Testing
+Strategy</a>
+<ul>
+<li><a href="#backend-tests" id="toc-backend-tests">Backend
+Tests</a></li>
+<li><a href="#frontend-tests" id="toc-frontend-tests">Frontend
+Tests</a></li>
+<li><a href="#browser-tests" id="toc-browser-tests">Browser
+Tests</a></li>
+</ul></li>
+<li><a href="#demonstration-procedure"
+id="toc-demonstration-procedure">29. Demonstration Procedure</a>
+<ul>
+<li><a href="#preparation" id="toc-preparation">Preparation</a></li>
+<li><a href="#citizen-window" id="toc-citizen-window">Citizen
+Window</a></li>
+<li><a href="#central-window" id="toc-central-window">Central
+Window</a></li>
+<li><a href="#agent-window" id="toc-agent-window">Agent Window</a></li>
+<li><a href="#citizen-window-again"
+id="toc-citizen-window-again">Citizen Window Again</a></li>
+<li><a href="#isolation-test" id="toc-isolation-test">Isolation
+Test</a></li>
+<li><a href="#transfer-test" id="toc-transfer-test">Transfer
+Test</a></li>
+</ul></li>
+<li><a href="#viva-questions-and-answers"
+id="toc-viva-questions-and-answers">30. Viva Questions and Answers</a>
+<ul>
+<li><a href="#what-is-the-project-title"
+id="toc-what-is-the-project-title">What is the project title?</a></li>
+<li><a href="#which-nlp-tasks-are-used"
+id="toc-which-nlp-tasks-are-used">Which NLP tasks are used?</a></li>
+<li><a href="#why-is-translation-necessary"
+id="toc-why-is-translation-necessary">Why is translation
+necessary?</a></li>
+<li><a href="#does-the-system-store-the-original-language"
+id="toc-does-the-system-store-the-original-language">Does the system
+store the original language?</a></li>
+<li><a href="#does-nlp-make-final-decisions"
+id="toc-does-nlp-make-final-decisions">Does NLP make final
+decisions?</a></li>
+<li><a href="#why-is-there-a-worker" id="toc-why-is-there-a-worker">Why
+is there a worker?</a></li>
+<li><a href="#why-use-mongodb" id="toc-why-use-mongodb">Why use
+MongoDB?</a></li>
+<li><a href="#how-does-the-system-prevent-unauthorized-access"
+id="toc-how-does-the-system-prevent-unauthorized-access">How does the
+system prevent unauthorized access?</a></li>
+<li><a href="#how-are-private-messages-protected"
+id="toc-how-are-private-messages-protected">How are private messages
+protected?</a></li>
+<li><a href="#what-is-a-confidence-threshold"
+id="toc-what-is-a-confidence-threshold">What is a confidence
+threshold?</a></li>
+<li><a href="#what-are-main-limitations"
+id="toc-what-are-main-limitations">What are main limitations?</a></li>
+</ul></li>
+<li><a href="#future-enhancements" id="toc-future-enhancements">31.
+Future Enhancements</a></li>
+<li><a href="#conclusion" id="toc-conclusion">32. Conclusion</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="grievanceiq">GrievanceIQ</h1>
+<h2 id="multilingual-consumer-grievance-management-system">Multilingual
+Consumer Grievance Management System</h2>
+<p><strong>Academic Project Documentation</strong></p>
+<hr />
+<h2 id="abstract">1. Abstract</h2>
+<p>GrievanceIQ is a multilingual consumer grievance management system
+designed to receive complaints, detect their language, translate text
+into English, identify organizations and issue categories, assign
+priority, route complaints to responsible departments, and provide
+role-based tracking through central authority, organization, and agent
+workspaces.</p>
+<p>The system combines modern web technologies with language detection,
+neural machine translation, machine-learning classification,
+named-entity recognition, sentiment analysis, and semantic duplicate
+detection. It uses a human-in-the-loop design: NLP provides
+recommendations and structured evidence, while central reviewers and
+organization staff make or confirm final routing decisions.</p>
+<p>The main goal is to reduce delays and inconsistency caused by manual
+grievance triage while preserving original multilingual text and
+auditability.</p>
+<hr />
+<h2 id="problem-statement">2. Problem Statement</h2>
+<p>Consumers frequently submit grievances in English, Hindi, Kannada,
+Tamil, Telugu, Hinglish, or informal mixed-language text. Manual
+handling creates several problems:</p>
+<ul>
+<li>Time-consuming classification and routing</li>
+<li>Difficulty understanding regional-language complaints</li>
+<li>Incorrect organization or department selection</li>
+<li>Inconsistent priority assignment</li>
+<li>Limited tracking across citizen, organization, and central
+staff</li>
+<li>Duplicate complaints and repeated work</li>
+<li>Poor access control and weak audit trails</li>
+<li>Loss of the original text when staff translate it informally</li>
+</ul>
+<p>A traditional complaint system also cannot reliably determine whether
+text is in English or Hindi, whether it concerns a damaged product or
+internet outage, or which organization is mentioned.</p>
+<h2 id="proposed-solution">3. Proposed Solution</h2>
+<p>GrievanceIQ provides a complete complaint-processing workflow:</p>
+<ol type="1">
+<li>A citizen submits a complaint and preferred language.</li>
+<li>The original text is preserved in MongoDB.</li>
+<li>The API creates a durable analysis job.</li>
+<li>A separate worker performs NLP processing.</li>
+<li>Language, translation, organization, category, sentiment, priority,
+entities, and duplicates are analyzed.</li>
+<li>High-confidence cases can be automatically routed to an organization
+and department.</li>
+<li>Ambiguous cases are sent to central review.</li>
+<li>Human staff review, update, route, transfer, and resolve
+complaints.</li>
+<li>Citizens track public replies and status while private notes remain
+staff-only.</li>
+<li>Administrative actions remain available in an audit log.</li>
+</ol>
+<hr />
+<h2 id="objectives">4. Objectives</h2>
+<ul>
+<li>Build a multilingual complaint submission interface.</li>
+<li>Preserve original complaint text.</li>
+<li>Detect and translate supported languages.</li>
+<li>Identify referenced organizations and aliases.</li>
+<li>Predict issue category and priority.</li>
+<li>Route complaints to the correct department.</li>
+<li>Implement citizen, central, organization, and agent roles.</li>
+<li>Provide SLA, escalation, notification, and audit capabilities.</li>
+<li>Prevent unauthorized cross-citizen or cross-organization
+access.</li>
+<li>Keep uncertain AI decisions under human review.</li>
+</ul>
+<hr />
+<h2 id="scope">5. Scope</h2>
+<h3 id="included">Included</h3>
+<ul>
+<li>User registration and login</li>
+<li>Multilingual complaint submission</li>
+<li>Ticket tracking and progress display</li>
+<li>NLP analysis and model metadata</li>
+<li>Organization and department routing</li>
+<li>Agent claim and assignment workflows</li>
+<li>Private notes and public replies</li>
+<li>Resolution and citizen confirmation</li>
+<li>Escalation and reopening</li>
+<li>Organization transfer</li>
+<li>Audit events</li>
+<li>SVM and optional neural issue classification</li>
+<li>SVM urgency classification</li>
+</ul>
+<h3 id="not-included">Not Included</h3>
+<ul>
+<li>Physical payment or refund processing</li>
+<li>Real SMS or telephone integration</li>
+<li>Live external organization systems</li>
+<li>Fully autonomous final decision-making</li>
+<li>Storage or processing of sensitive payment credentials</li>
+<li>Guaranteed support for every world language</li>
+</ul>
+<hr />
+<h2 id="roles-and-use-cases">6. Roles and Use Cases</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Citizen</td>
+<td>Submit grievances, track status, read public replies, confirm
+resolution, reopen cases, and request escalation</td>
+</tr>
+<tr>
+<td>Central administrator</td>
+<td>Review ambiguous tickets, route or transfer organizations, manage
+organizations and staff, clear escalations, retry NLP, and audit
+decisions</td>
+</tr>
+<tr>
+<td>Organization administrator</td>
+<td>Manage departments, agents, routing rules, organization tickets,
+assignments, and department movement</td>
+</tr>
+<tr>
+<td>Organization agent</td>
+<td>Claim eligible tickets, add private notes, send public replies,
+correct classification, process escalations, and resolve complaints</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="system-architecture">7. System Architecture</h2>
+<pre class="text"><code>+------------------+
+| Citizen Browser  |
++--------+---------+
+         |
+         v
++------------------+       +----------------------+
+| React Frontend   |&lt;-----&gt;| FastAPI REST API     |
++--------+---------+       +----------+-----------+
+         |                            |
+         |                    +-------v--------+
+         |                    | MongoDB        |
+         |                    | Tickets, users |
+         |                    | jobs, sessions |
+         |                    +-------+--------+
+         |                            |
+         |                    +-------v--------+
+         +--------------------| Background     |
+                              | Worker         |
+                              +-------+--------+
+                                      |
+                              +-------v--------+
+                              | NLP and ML     |
+                              | detector       |
+                              | translator     |
+                              | SVM/ONNX       |
+                              | embeddings     |
+                              +----------------+</code></pre>
+<h3 id="submission-path">Submission Path</h3>
+<ol type="1">
+<li>The frontend sends complaint data to
+<code>/api/v1/tickets</code>.</li>
+<li>FastAPI validates the request and creates a ticket.</li>
+<li>MongoDB stores the original text and ticket state.</li>
+<li>The ticket receives a public ID and queued analysis job.</li>
+<li>The API immediately responds; the user does not wait for slow model
+processing.</li>
+</ol>
+<h3 id="analysis-path">Analysis Path</h3>
+<ol type="1">
+<li>The worker claims a queued job with a lease and token.</li>
+<li>The worker invokes the analyzer.</li>
+<li>Models detect and translate text.</li>
+<li>Organization, category, sentiment, priority, entities, and
+duplicates are calculated.</li>
+<li>The worker atomically updates the ticket.</li>
+<li>Ticket status and notifications are generated.</li>
+</ol>
+<hr />
+<h2 id="technology-stack">8. Technology Stack</h2>
+<h3 id="frontend">Frontend</h3>
+<ul>
+<li>React 19</li>
+<li>TypeScript</li>
+<li>Vite 6</li>
+<li>React Router 7</li>
+<li>TanStack React Query</li>
+<li>Recharts</li>
+<li>Tailwind CSS</li>
+<li>Lucide React</li>
+<li>Vitest</li>
+<li>Playwright</li>
+</ul>
+<h3 id="backend">Backend</h3>
+<ul>
+<li>Python 3.11</li>
+<li>FastAPI</li>
+<li>Uvicorn</li>
+<li>Pydantic</li>
+<li>PyMongo</li>
+<li>MongoDB</li>
+<li>PyJWT</li>
+<li>Argon2</li>
+</ul>
+<h3 id="nlp-and-machine-learning">NLP and Machine Learning</h3>
+<ul>
+<li>Lingua language detector</li>
+<li>Unicode script detection</li>
+<li>NLLB-200 CTranslate2 int8 translation</li>
+<li>TF-IDF and linear SVM</li>
+<li>ONNX sentiment model</li>
+<li>ONNX named-entity recognition model</li>
+<li>MiniLM sentence embeddings</li>
+<li>Sentence Transformers</li>
+<li>Hugging Face Transformers</li>
+<li>PyTorch</li>
+<li>ONNX Runtime</li>
+<li>CTranslate2</li>
+<li>Optional BiLSTM or DistilBERT issue classifier</li>
+</ul>
+<hr />
+<h2 id="nlp-pipeline">9. NLP Pipeline</h2>
+<pre class="text"><code>Original complaint
+       |
+       v
+Unicode normalization
+       |
+       v
+Language detection
+       |
+       v
+Hinglish handling or neural translation
+       |
+       v
+Clean standardized English text
+       |
+       v
+Organization alias matching
+       |
+       v
+Sector issue classifier
+       |
+       v
+Sentiment and urgency classifiers
+       |
+       v
+NER and duplicate analysis
+       |
+       v
+Human review or routed result</code></pre>
+<hr />
+<h2 id="text-normalization">10. Text Normalization</h2>
+<p>The first step normalizes Unicode and whitespace. It:</p>
+<ul>
+<li>Applies Unicode NFC normalization</li>
+<li>Removes accidental extra line breaks</li>
+<li>Collapses repeated whitespace</li>
+<li>Preserves original complaint text separately</li>
+<li>Prevents separate representations of the same character
+sequence</li>
+</ul>
+<p>Normalization does not silently replace the source complaint.</p>
+<h2 id="language-detection">11. Language Detection</h2>
+<h3 id="supported-languages">Supported Languages</h3>
+<ul>
+<li>English</li>
+<li>Hindi</li>
+<li>Kannada</li>
+<li>Tamil</li>
+<li>Telugu</li>
+<li>Hinglish</li>
+<li>Automatic detection</li>
+</ul>
+<h3 id="detection-methods">Detection Methods</h3>
+<ol type="1">
+<li>User-selected language receives highest confidence.</li>
+<li>Unicode scripts detect Kannada, Tamil, and Telugu text.</li>
+<li>Lingua detects common languages and returns confidence.</li>
+<li>Romanized Hindi hints identify Hinglish patterns.</li>
+<li>Mixed scripts or unsupported text produce an uncertain result.</li>
+</ol>
+<p>Example:</p>
+<pre class="text"><code>मेरा ShopKart फोन नहीं आया</code></pre>
+<p>The detected language is Hindi, while <code>ShopKart</code> is
+preserved as an organization alias.</p>
+<h2 id="machine-translation">12. Machine Translation</h2>
+<p>GrievanceIQ uses the NLLB-200 distilled 600-million-parameter model
+through CTranslate2 int8 runtime.</p>
+<h3 id="translation-process">Translation Process</h3>
+<ol type="1">
+<li>Split text into safe chunks.</li>
+<li>Identify source language code.</li>
+<li>Select English as target language.</li>
+<li>Tokenize text.</li>
+<li>Run CTranslate2 translation.</li>
+<li>Decode generated tokens.</li>
+<li>Join translated chunks.</li>
+<li>Correct known apostrophe spacing.</li>
+<li>Store raw and normalized English values.</li>
+</ol>
+<p>Example:</p>
+<pre class="text"><code>मेरा ShopKart फोन नहीं आया और मुझे refund चाहिए</code></pre>
+<p>produces:</p>
+<pre class="text"><code>My ShopKart phone didn&#39;t come and I need a refund</code></pre>
+<h3 id="design-advantage">Design Advantage</h3>
+<p>Translation runs locally on CPU. It does not require complaint text
+to leave the application server.</p>
+<h2 id="hinglish-handling">13. Hinglish Handling</h2>
+<p>Hinglish is experimentally detected from Romanized Hindi
+patterns.</p>
+<p>Examples include words such:</p>
+<ul>
+<li><code>mera</code></li>
+<li><code>meri</code></li>
+<li><code>mujhe</code></li>
+<li><code>nahi</code></li>
+<li><code>abhi</code></li>
+<li><code>aaya</code></li>
+</ul>
+<p>Because Hinglish is ambiguous, it is transliterated or translated
+through the fallback review path and marked as experimental.</p>
+<h2 id="organization-linking">14. Organization Linking</h2>
+<p>The system compares complaint text against:</p>
+<ul>
+<li>Registered organization names</li>
+<li>Organization aliases</li>
+<li>English, Hindi, and regional-script aliases</li>
+<li>Hyphenated variants</li>
+<li>Compact variants</li>
+<li>Named organizations detected by NER</li>
+<li>Fuzzy character similarity</li>
+</ul>
+<p>Examples:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Linked Organization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ShopKart</td>
+<td>ShopKart</td>
+</tr>
+<tr>
+<td>Shop-Kart</td>
+<td>ShopKart</td>
+</tr>
+<tr>
+<td>Nova Bank</td>
+<td>NovaBank</td>
+</tr>
+<tr>
+<td>Quick-Buy</td>
+<td>QuickBuy</td>
+</tr>
+<tr>
+<td>शॉपकार्ट</td>
+<td>ShopKart</td>
+</tr>
+</tbody>
+</table>
+<p>Exact alias matches receive score <code>1.0</code>. Fuzzy matches
+receive review-only status.</p>
+<h2 id="sector-and-category-classification">15. Sector and Category
+Classification</h2>
+<p>Each organization belongs to a sector:</p>
+<ul>
+<li>E-commerce</li>
+<li>Banking</li>
+<li>Telecom</li>
+<li>Utilities</li>
+</ul>
+<p>The issue classifier uses sector-specific TF-IDF features and
+calibrated linear SVM models.</p>
+<h3 id="e-commerce-categories">E-Commerce Categories</h3>
+<ul>
+<li>Damaged Product</li>
+<li>Wrong Product</li>
+<li>Refund Delay</li>
+<li>Return Request</li>
+<li>Delivery Delay</li>
+<li>Missing Order</li>
+<li>Payment Failure</li>
+<li>Duplicate Charge</li>
+<li>Other</li>
+</ul>
+<h3 id="banking-categories">Banking Categories</h3>
+<ul>
+<li>Failed Transfer</li>
+<li>Unauthorized Transaction</li>
+<li>ATM Failure</li>
+<li>Account Access</li>
+<li>Card Issue</li>
+<li>Other</li>
+</ul>
+<h3 id="telecom-categories">Telecom Categories</h3>
+<ul>
+<li>Network Issue</li>
+<li>Internet Outage</li>
+<li>Recharge Failure</li>
+<li>Billing Issue</li>
+<li>Other</li>
+</ul>
+<h3 id="utilities-categories">Utilities Categories</h3>
+<ul>
+<li>Power Outage</li>
+<li>Service Interruption</li>
+<li>Billing Issue</li>
+<li>Other</li>
+</ul>
+<h2 id="sentiment-analysis">16. Sentiment Analysis</h2>
+<p>A local ONNX sentiment model analyzes translated complaint text and
+assigns:</p>
+<ul>
+<li>Positive</li>
+<li>Neutral</li>
+<li>Negative</li>
+</ul>
+<p>Sentiment is a supporting signal. It is not the final legal or
+operational decision.</p>
+<h2 id="priority-classification">17. Priority Classification</h2>
+<p>Priority values are:</p>
+<ul>
+<li>Low</li>
+<li>Medium</li>
+<li>High</li>
+</ul>
+<p>Priority is generated using an urgency SVM calibrated by held-out
+data.</p>
+<p>Safety patterns can force high priority, including:</p>
+<ul>
+<li>Unauthorized transaction</li>
+<li>Electric shock</li>
+<li>Sparking wire</li>
+<li>Gas leak</li>
+</ul>
+<p>A low-confidence result creates a manual review reason.</p>
+<h2 id="named-entity-recognition">18. Named Entity Recognition</h2>
+<p>NER extracts organization entities and attributes. The system
+separately identifies:</p>
+<ul>
+<li>Amounts</li>
+<li>Dates</li>
+<li>References</li>
+<li>Order identifiers</li>
+<li>Organization entities</li>
+</ul>
+<p>References are only extracted when a complaint clearly provides an
+order, reference, or tracking indicator. This prevents ordinary words
+from becoming false reference IDs.</p>
+<h2 id="semantic-duplicate-detection">19. Semantic Duplicate
+Detection</h2>
+<p>MiniLM embeddings convert complaint text into vector
+representations.</p>
+<h3 id="process">Process</h3>
+<ol type="1">
+<li>Encode current complaint text.</li>
+<li>Encode recent normalized complaints.</li>
+<li>Calculate vector similarity.</li>
+<li>Return duplicates above threshold.</li>
+<li>Display potentially related ticket IDs.</li>
+</ol>
+<p>This finds meaning-related complaints rather than only exact keyword
+matches.</p>
+<h2 id="human-in-the-loop-review">20. Human-in-the-Loop Review</h2>
+<p>NLP cannot silently force every decision.</p>
+<p>Central review is triggered by:</p>
+<ul>
+<li>Multiple organization candidates</li>
+<li>Unknown organization</li>
+<li>Low-confidence category prediction</li>
+<li>Low-confidence priority prediction</li>
+<li>Uncertain language</li>
+<li>Unsupported language</li>
+<li>Translation failure</li>
+<li>Missing routing rule</li>
+<li>Category <code>OTHER</code></li>
+<li>Conflicting organization selection</li>
+<li>Translation fact mismatch</li>
+</ul>
+<p>Human staff can correct category and priority, route to a department,
+or transfer the ticket.</p>
+<h2 id="ticket-lifecycle">21. Ticket Lifecycle</h2>
+<pre class="text"><code>RECEIVED
+   |
+   v
+CENTRAL_REVIEW
+   |
+   v
+OPEN
+   |
+   v
+IN_PROGRESS
+   |
+   v
+RESOLVED
+   |
+   v
+CLOSED</code></pre>
+<p>Additional states:</p>
+<ul>
+<li>Waiting for citizen</li>
+<li>Escalation requested</li>
+<li>Escalation under review</li>
+<li>Escalation cleared or overdue</li>
+</ul>
+<hr />
+<h2 id="complaint-status-and-sla">22. Complaint Status and SLA</h2>
+<p>When a ticket is routed, the system assigns:</p>
+<ul>
+<li>Organization</li>
+<li>Department</li>
+<li>Priority</li>
+<li>Due date</li>
+<li>SLA deadline</li>
+<li>Assigned department rule</li>
+</ul>
+<p>SLA deadlines are based on organization priority values:</p>
+<ul>
+<li>High priority: shorter deadline</li>
+<li>Medium priority: intermediate deadline</li>
+<li>Low priority: longer deadline</li>
+</ul>
+<hr />
+<h2 id="authentication-and-authorization">23. Authentication and
+Authorization</h2>
+<h3 id="authentication">Authentication</h3>
+<ul>
+<li>Argon2 password hashing</li>
+<li>JWT access tokens</li>
+<li>Refresh cookies</li>
+<li>CSRF token verification</li>
+<li>Seven-day session refresh limit</li>
+<li>Fifteen-minute access-token lifetime</li>
+</ul>
+<h3 id="authorization">Authorization</h3>
+<ul>
+<li>Citizens see only their own complaints.</li>
+<li>Organization staff see only their organization tickets.</li>
+<li>Agents see assigned or eligible-department tickets.</li>
+<li>Central administrators see all tickets.</li>
+<li>Private notes are not returned to citizens.</li>
+<li>Unauthorized IDs return <code>Ticket not found</code>.</li>
+</ul>
+<hr />
+<h2 id="security-measures">24. Security Measures</h2>
+<ul>
+<li>Origin allowlist</li>
+<li>CORS restrictions</li>
+<li>CSRF protection</li>
+<li>Secure cookies where configured</li>
+<li>Password hashing with Argon2</li>
+<li>JWT audience and signature validation</li>
+<li>Session token hash storage</li>
+<li>Account suspension checks</li>
+<li>Versioned updates</li>
+<li>Audit events</li>
+<li>Rate limiting</li>
+<li>Cache-control and content-type headers</li>
+</ul>
+<hr />
+<h2 id="database-design">25. Database Design</h2>
+<p>MongoDB collections include:</p>
+<ul>
+<li><code>users</code></li>
+<li><code>organizations</code></li>
+<li><code>departments</code></li>
+<li><code>routing_rules</code></li>
+<li><code>tickets</code></li>
+<li><code>jobs</code></li>
+<li><code>messages</code></li>
+<li><code>events</code></li>
+<li><code>notifications</code></li>
+<li><code>sessions</code></li>
+<li><code>rate_limits</code></li>
+<li><code>reply_previews</code></li>
+</ul>
+<h3 id="important-ticket-fields">Important Ticket Fields</h3>
+<ul>
+<li>Public ticket ID</li>
+<li>Citizen ID</li>
+<li>Subject</li>
+<li>Original text</li>
+<li>Preferred language</li>
+<li>Detected language</li>
+<li>Raw translation</li>
+<li>Standardized English</li>
+<li>Organization candidate</li>
+<li>Selected organization</li>
+<li>Sector</li>
+<li>Category</li>
+<li>Sentiment</li>
+<li>Priority</li>
+<li>Priority reason</li>
+<li>Department</li>
+<li>Assigned agent</li>
+<li>Status</li>
+<li>Escalation status</li>
+<li>SLA due date</li>
+<li>Analysis status</li>
+<li>Analysis metadata</li>
+<li>Version</li>
+</ul>
+<hr />
+<h2 id="complete-api-areas">26. Complete API Areas</h2>
+<h3 id="authentication-1">Authentication</h3>
+<ul>
+<li>Register citizen</li>
+<li>Login</li>
+<li>Refresh session</li>
+<li>Logout</li>
+<li>Update profile</li>
+<li>Retrieve current user</li>
+</ul>
+<h3 id="tickets">Tickets</h3>
+<ul>
+<li>Submit complaint</li>
+<li>List authorized tickets</li>
+<li>View ticket</li>
+<li>Route ticket</li>
+<li>Claim ticket</li>
+<li>Assign agent</li>
+<li>Move department</li>
+<li>Change status</li>
+<li>Correct classification</li>
+<li>Reopen ticket</li>
+<li>Escalate ticket</li>
+<li>Retry analysis</li>
+<li>Preview reply translation</li>
+</ul>
+<h3 id="administration">Administration</h3>
+<ul>
+<li>Organization directory</li>
+<li>Organization administrators</li>
+<li>Departments</li>
+<li>Agents</li>
+<li>Routing rules</li>
+<li>Notifications</li>
+<li>Analytics</li>
+<li>Audit log</li>
+<li>Model metrics</li>
+</ul>
+<hr />
+<h2 id="frontend-user-experience">27. Frontend User Experience</h2>
+<h3 id="citizen-workspace">Citizen Workspace</h3>
+<ul>
+<li>Overview and statistics</li>
+<li>Complaint submission</li>
+<li>Language selection</li>
+<li>Live text preview</li>
+<li>Complaint list and search</li>
+<li>Ticket detail</li>
+<li>Translation display</li>
+<li>Progress timeline</li>
+<li>Public replies</li>
+<li>Resolution confirmation</li>
+</ul>
+<h3 id="central-workspace">Central Workspace</h3>
+<ul>
+<li>Overview analytics</li>
+<li>Central review queue</li>
+<li>Organization management</li>
+<li>Staff management</li>
+<li>Escalations</li>
+<li>Model evaluation</li>
+<li>Audit log</li>
+<li>Routing and transfer controls</li>
+</ul>
+<h3 id="organization-workspace">Organization Workspace</h3>
+<ul>
+<li>Organization overview</li>
+<li>Ticket queue</li>
+<li>Departments</li>
+<li>Agents</li>
+<li>Routing rules</li>
+<li>Escalations</li>
+</ul>
+<h3 id="agent-workspace">Agent Workspace</h3>
+<ul>
+<li>Assigned and eligible complaints</li>
+<li>Claim action</li>
+<li>Private notes</li>
+<li>Public replies</li>
+<li>Classification correction</li>
+<li>Status updates</li>
+<li>Resolution</li>
+</ul>
+<hr />
+<h2 id="testing-strategy">28. Testing Strategy</h2>
+<h3 id="backend-tests">Backend Tests</h3>
+<ul>
+<li>Citizen and central login</li>
+<li>Access isolation</li>
+<li>Ticket creation</li>
+<li>NLP retries</li>
+<li>Routing</li>
+<li>Transfer</li>
+<li>SLA and overdue processing</li>
+<li>Escalation</li>
+<li>Agent claim and resolution</li>
+<li>Private/public message filtering</li>
+<li>Organization department movement</li>
+<li>Security and validation</li>
+<li>Organization linking</li>
+<li>Unicode handling</li>
+<li>Real artifact classification</li>
+</ul>
+<h3 id="frontend-tests">Frontend Tests</h3>
+<ul>
+<li>State label formatting</li>
+<li>Role route mapping</li>
+<li>Fallback category values</li>
+</ul>
+<h3 id="browser-tests">Browser Tests</h3>
+<ul>
+<li>Mobile citizen submission</li>
+<li>Central routing</li>
+<li>Tenant isolation</li>
+<li>Agent claim</li>
+<li>Private note</li>
+<li>Public reply</li>
+<li>Resolution</li>
+<li>Citizen confirmation</li>
+</ul>
+<hr />
+<h2 id="demonstration-procedure">29. Demonstration Procedure</h2>
+<h3 id="preparation">Preparation</h3>
+<ol type="1">
+<li>Start MongoDB.</li>
+<li>Start the FastAPI API.</li>
+<li>Start the NLP worker.</li>
+<li>Start the Vite frontend.</li>
+<li>Open separate Incognito windows or Chrome profiles.</li>
+<li>Verify the health endpoint.</li>
+</ol>
+<h3 id="citizen-window">Citizen Window</h3>
+<p>Sign in as <code>citizen@example.com</code>.</p>
+<p>Submit:</p>
+<pre class="text"><code>मेरा ShopKart फोन नहीं आया और मुझे refund चाहिए</code></pre>
+<p>Explain the detected language, English translation, organization
+candidate, category, and progress panel.</p>
+<h3 id="central-window">Central Window</h3>
+<p>Sign in as <code>central@example.com</code>.</p>
+<p>Open Central Review, route to ShopKart, choose the category and
+priority, enter a routing reason, and verify the SLA.</p>
+<h3 id="agent-window">Agent Window</h3>
+<p>Sign in as <code>shopkart.agent@example.com</code>.</p>
+<p>Claim the ticket, add a private note, send a public reply, and
+resolve it.</p>
+<h3 id="citizen-window-again">Citizen Window Again</h3>
+<p>Confirm the public reply is visible and private note is hidden, then
+confirm resolution.</p>
+<h3 id="isolation-test">Isolation Test</h3>
+<p>Sign in as <code>citizen2@example.com</code> and verify the ticket is
+not visible.</p>
+<p>Sign in as <code>connecttel.admin@example.com</code> and verify the
+ShopKart ticket is not visible.</p>
+<h3 id="transfer-test">Transfer Test</h3>
+<p>As central admin, reopen or route the ticket to ConnectTel and
+verify:</p>
+<ul>
+<li>ShopKart loses access</li>
+<li>ConnectTel gains access</li>
+<li>The audit log records transfer</li>
+</ul>
+<hr />
+<h2 id="viva-questions-and-answers">30. Viva Questions and Answers</h2>
+<h3 id="what-is-the-project-title">What is the project title?</h3>
+<p>GrievanceIQ: A Multilingual Consumer Grievance Management System.</p>
+<h3 id="which-nlp-tasks-are-used">Which NLP tasks are used?</h3>
+<p>Language detection, machine translation, text preprocessing,
+organization recognition, category classification, sentiment analysis,
+priority detection, named entity recognition, and semantic duplicate
+detection.</p>
+<h3 id="why-is-translation-necessary">Why is translation necessary?</h3>
+<p>It gives central and organization systems a common English
+representation for model analysis and classification.</p>
+<h3 id="does-the-system-store-the-original-language">Does the system
+store the original language?</h3>
+<p>Yes. Original text and preferred language are stored separately from
+translation and English-normalized text.</p>
+<h3 id="does-nlp-make-final-decisions">Does NLP make final
+decisions?</h3>
+<p>No. High-confidence predictions can route automatically, but
+uncertain predictions or conflicting evidence require central
+review.</p>
+<h3 id="why-is-there-a-worker">Why is there a worker?</h3>
+<p>Translation and machine-learning analysis can be slow. The worker
+prevents submission requests from waiting for model processing and
+allows retry recovery.</p>
+<h3 id="why-use-mongodb">Why use MongoDB?</h3>
+<p>MongoDB stores changing document structures and ticket audit data
+effectively, with separate collections for users, tickets, jobs,
+messages, events, sessions, and notifications.</p>
+<h3 id="how-does-the-system-prevent-unauthorized-access">How does the
+system prevent unauthorized access?</h3>
+<p>It uses role-based access checks and scope filters. Citizen,
+organization, agent, and central roles receive different ticket
+visibility.</p>
+<h3 id="how-are-private-messages-protected">How are private messages
+protected?</h3>
+<p>Messages include a visibility field and backend filtering. Staff-only
+messages are not included in citizen queries.</p>
+<h3 id="what-is-a-confidence-threshold">What is a confidence
+threshold?</h3>
+<p>It is the minimum model score considered reliable enough for
+automatic prediction. Lower scores trigger human review.</p>
+<h3 id="what-are-main-limitations">What are main limitations?</h3>
+<ul>
+<li>Hinglish remains experimental.</li>
+<li>Translation quality varies with dialect and informal spelling.</li>
+<li>Synthetic training data may not represent every real complaint.</li>
+<li>Rare categories may receive low confidence.</li>
+<li>Organization names with no alias can remain unlinked.</li>
+<li>Browser speech recognition is not yet a core feature.</li>
+</ul>
+<hr />
+<h2 id="future-enhancements">31. Future Enhancements</h2>
+<ul>
+<li>Browser or offline voice-to-text</li>
+<li>Complaint summarization</li>
+<li>Hindi and Hinglish normalization</li>
+<li>Semantically searchable complaint archive</li>
+<li>Automatic reply drafting</li>
+<li>Additional regional languages</li>
+<li>Topic modeling</li>
+<li>Real-time notification delivery</li>
+<li>Mobile application</li>
+<li>Multi-worker horizontal scaling</li>
+<li>Department load balancing</li>
+<li>Fine-tuned DistilBERT deployment</li>
+<li>Human-feedback retraining pipeline</li>
+<li>Image or PDF complaint attachments</li>
+<li>External organization API integration</li>
+</ul>
+<hr />
+<h2 id="conclusion">32. Conclusion</h2>
+<p>GrievanceIQ demonstrates how NLP can improve consumer grievance
+handling rather than replace human judgment. It combines language
+detection, neural translation, organization linking, model-based
+category and priority prediction, sentiment analysis, duplicate
+detection, role-based access control, and a complete complaint
+lifecycle.</p>
+<p>The project is suitable for demonstrating NLP concepts,
+machine-learning integration, REST backend architecture, database
+design, asynchronous processing, security, and human-in-the-loop AI
+behavior.</p>
+</body>
+</html>

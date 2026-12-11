@@ -1,0 +1,91 @@
+{
+  "source": "18 authored multilingual fixtures, pending independent human adequacy review",
+  "mode": "full_pipeline",
+  "language_accuracy": {
+    "en": {
+      "n": 3,
+      "accuracy": 1.0
+    }
+  },
+  "latency_ms": {
+    "p50": 10.31356900011815,
+    "p95": 4117.126820499857
+  },
+  "cases": [
+    {
+      "case": 1,
+      "language": "en",
+      "detected": "en",
+      "lid_source": "lingua",
+      "organizations": [
+        "ShopKart"
+      ],
+      "expected_organizations": [
+        "ShopKart"
+      ],
+      "category": "OTHER",
+      "expected_category": "REFUND_DELAY",
+      "department": null,
+      "expected_department": "Returns & Refunds",
+      "review": true,
+      "reasons": [
+        "confirm_organization"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 4573.439403999828
+    },
+    {
+      "case": 2,
+      "language": "en",
+      "detected": "en",
+      "lid_source": "lingua",
+      "organizations": [
+        "QuickBuy",
+        "ShopKart"
+      ],
+      "expected_organizations": [
+        "QuickBuy",
+        "ShopKart"
+      ],
+      "category": null,
+      "expected_category": null,
+      "department": null,
+      "expected_department": null,
+      "review": true,
+      "reasons": [
+        "multiple_organizations"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 10.31356900011815
+    },
+    {
+      "case": 3,
+      "language": "en",
+      "detected": "en",
+      "lid_source": "lingua",
+      "organizations": [],
+      "expected_organizations": [],
+      "category": null,
+      "expected_category": null,
+      "department": null,
+      "expected_department": null,
+      "review": true,
+      "reasons": [
+        "organization_unknown"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 9.101401999942027
+    }
+  ],
+  "linking": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "unknown_rejection": 1.0
+  },
+  "manual_review_rate": 1.0,
+  "department_suggestion_accuracy": 0.0,
+  "fact_check_rate": 1.0
+}

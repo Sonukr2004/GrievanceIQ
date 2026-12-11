@@ -1,0 +1,113 @@
+{
+  "source": "18 authored multilingual fixtures, pending independent human adequacy review",
+  "mode": "lid_only",
+  "normalization_enabled": true,
+  "language_accuracy": {
+    "hi": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "kn": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "ta": {
+      "n": 3,
+      "accuracy": 0.0
+    },
+    "te": {
+      "n": 3,
+      "accuracy": 1.0
+    }
+  },
+  "latency_ms": {
+    "p50": 0.04170850002083171,
+    "p95": 5914.224295199838
+  },
+  "cases": [
+    {
+      "case": 4,
+      "language": "hi",
+      "detected": "hi",
+      "lid_source": "IndicLID-native",
+      "latency_ms": 13142.546833999859
+    },
+    {
+      "case": 5,
+      "language": "hi",
+      "detected": "hi",
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.12977500000488362
+    },
+    {
+      "case": 6,
+      "language": "hi",
+      "detected": "hi",
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.14221799983715755
+    },
+    {
+      "case": 7,
+      "language": "kn",
+      "detected": "kn",
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.051666999752342235
+    },
+    {
+      "case": 8,
+      "language": "kn",
+      "detected": "kn",
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.050244000249222154
+    },
+    {
+      "case": 9,
+      "language": "kn",
+      "detected": "kn",
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.042039000163640594
+    },
+    {
+      "case": 10,
+      "language": "ta",
+      "detected": null,
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.03908400003638235
+    },
+    {
+      "case": 11,
+      "language": "ta",
+      "detected": null,
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.04137799987802282
+    },
+    {
+      "case": 12,
+      "language": "ta",
+      "detected": null,
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.04095700023754034
+    },
+    {
+      "case": 13,
+      "language": "te",
+      "detected": "te",
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.03710900000442052
+    },
+    {
+      "case": 14,
+      "language": "te",
+      "detected": "te",
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.029445000109262764
+    },
+    {
+      "case": 15,
+      "language": "te",
+      "detected": "te",
+      "lid_source": "IndicLID-native",
+      "latency_ms": 0.033863999760797014
+    }
+  ]
+}

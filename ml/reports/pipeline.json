@@ -1,0 +1,480 @@
+{
+  "source": "18 authored multilingual fixtures, pending independent human adequacy review",
+  "mode": "pipeline",
+  "normalization_enabled": false,
+  "language_accuracy": {
+    "en": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "hi": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "kn": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "ta": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "te": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "hinglish": {
+      "n": 3,
+      "accuracy": 1.0
+    }
+  },
+  "latency_ms": {
+    "p50": 1270.370476999915,
+    "p95": 3571.3537419997174
+  },
+  "cases": [
+    {
+      "case": 1,
+      "language": "en",
+      "detected": "en",
+      "lid_source": "lingua",
+      "organizations": [
+        "ShopKart"
+      ],
+      "expected_organizations": [
+        "ShopKart"
+      ],
+      "category": "OTHER",
+      "expected_category": "REFUND_DELAY",
+      "department": null,
+      "expected_department": "Returns & Refunds",
+      "review": true,
+      "reasons": [
+        "category_requires_manual_triage"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 2873.010654999689
+    },
+    {
+      "case": 2,
+      "language": "en",
+      "detected": "en",
+      "lid_source": "lingua",
+      "organizations": [
+        "QuickBuy",
+        "ShopKart"
+      ],
+      "expected_organizations": [
+        "QuickBuy",
+        "ShopKart"
+      ],
+      "category": null,
+      "expected_category": null,
+      "department": null,
+      "expected_department": null,
+      "review": true,
+      "reasons": [
+        "multiple_organizations"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 66.05952800009618
+    },
+    {
+      "case": 3,
+      "language": "en",
+      "detected": "en",
+      "lid_source": "lingua",
+      "organizations": [],
+      "expected_organizations": [],
+      "category": null,
+      "expected_category": null,
+      "department": null,
+      "expected_department": null,
+      "review": true,
+      "reasons": [
+        "organization_unknown",
+        "unlinked_organization_entity"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 52.06499199994141
+    },
+    {
+      "case": 4,
+      "language": "hi",
+      "detected": "hi",
+      "lid_source": "lingua",
+      "organizations": [
+        "ShopKart"
+      ],
+      "expected_organizations": [
+        "ShopKart"
+      ],
+      "category": "OTHER",
+      "expected_category": "REFUND_DELAY",
+      "department": null,
+      "expected_department": "Returns & Refunds",
+      "review": true,
+      "reasons": [
+        "category_requires_manual_triage"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 7528.631234999921
+    },
+    {
+      "case": 5,
+      "language": "hi",
+      "detected": "hi",
+      "lid_source": "lingua",
+      "organizations": [
+        "NovaBank"
+      ],
+      "expected_organizations": [
+        "NovaBank"
+      ],
+      "category": "UNAUTHORIZED_TRANSACTION",
+      "expected_category": "UNAUTHORIZED_TRANSACTION",
+      "department": "Transaction Support",
+      "expected_department": "Transaction Support",
+      "review": true,
+      "reasons": [
+        "confirm_organization"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 1615.4769019999549
+    },
+    {
+      "case": 6,
+      "language": "hi",
+      "detected": "hi",
+      "lid_source": "lingua",
+      "organizations": [
+        "CityPower"
+      ],
+      "expected_organizations": [
+        "CityPower"
+      ],
+      "category": null,
+      "expected_category": "POWER_OUTAGE",
+      "department": null,
+      "expected_department": "Service Operations",
+      "review": true,
+      "reasons": [
+        "category_model_unavailable"
+      ],
+      "translation_returned": true,
+      "facts_preserved": false,
+      "latency_ms": 1468.567272999735
+    },
+    {
+      "case": 7,
+      "language": "kn",
+      "detected": "kn",
+      "lid_source": "unicode_kannada_script",
+      "organizations": [
+        "ConnectTel"
+      ],
+      "expected_organizations": [
+        "ConnectTel"
+      ],
+      "category": "INTERNET_OUTAGE",
+      "expected_category": "INTERNET_OUTAGE",
+      "department": "Technical Support",
+      "expected_department": "Technical Support",
+      "review": true,
+      "reasons": [
+        "translation_facts_need_review",
+        "unlinked_organization_entity"
+      ],
+      "translation_returned": true,
+      "facts_preserved": false,
+      "latency_ms": 937.7543109999351
+    },
+    {
+      "case": 8,
+      "language": "kn",
+      "detected": "kn",
+      "lid_source": "unicode_kannada_script",
+      "organizations": [
+        "ShopKart"
+      ],
+      "expected_organizations": [
+        "ShopKart"
+      ],
+      "category": "OTHER",
+      "expected_category": "DAMAGED_PRODUCT",
+      "department": null,
+      "expected_department": "Returns & Refunds",
+      "review": true,
+      "reasons": [
+        "category_requires_manual_triage"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 1364.3694620000133
+    },
+    {
+      "case": 9,
+      "language": "kn",
+      "detected": "kn",
+      "lid_source": "unicode_kannada_script",
+      "organizations": [
+        "NovaBank"
+      ],
+      "expected_organizations": [
+        "NovaBank"
+      ],
+      "category": "ACCOUNT_ACCESS",
+      "expected_category": "ACCOUNT_ACCESS",
+      "department": "Account & Card Support",
+      "expected_department": "Account & Card Support",
+      "review": true,
+      "reasons": [
+        "unlinked_organization_entity"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 1443.3597010001904
+    },
+    {
+      "case": 10,
+      "language": "ta",
+      "detected": "ta",
+      "lid_source": "lingua",
+      "organizations": [
+        "ConnectTel"
+      ],
+      "expected_organizations": [
+        "ConnectTel"
+      ],
+      "category": "INTERNET_OUTAGE",
+      "expected_category": "INTERNET_OUTAGE",
+      "department": "Technical Support",
+      "expected_department": "Technical Support",
+      "review": true,
+      "reasons": [
+        "translation_facts_need_review",
+        "unlinked_organization_entity"
+      ],
+      "translation_returned": true,
+      "facts_preserved": false,
+      "latency_ms": 872.7816810001059
+    },
+    {
+      "case": 11,
+      "language": "ta",
+      "detected": "ta",
+      "lid_source": "lingua",
+      "organizations": [
+        "ShopKart"
+      ],
+      "expected_organizations": [
+        "ShopKart"
+      ],
+      "category": "DAMAGED_PRODUCT",
+      "expected_category": "DAMAGED_PRODUCT",
+      "department": "Returns & Refunds",
+      "expected_department": "Returns & Refunds",
+      "review": true,
+      "reasons": [
+        "confirm_organization"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 1199.8414050003703
+    },
+    {
+      "case": 12,
+      "language": "ta",
+      "detected": "ta",
+      "lid_source": "lingua",
+      "organizations": [
+        "CityPower"
+      ],
+      "expected_organizations": [
+        "CityPower"
+      ],
+      "category": null,
+      "expected_category": "POWER_OUTAGE",
+      "department": null,
+      "expected_department": "Service Operations",
+      "review": true,
+      "reasons": [
+        "category_model_unavailable",
+        "urgency_low_confidence"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 1265.6283740002436
+    },
+    {
+      "case": 13,
+      "language": "te",
+      "detected": "te",
+      "lid_source": "lingua",
+      "organizations": [
+        "ConnectTel"
+      ],
+      "expected_organizations": [
+        "ConnectTel"
+      ],
+      "category": "INTERNET_OUTAGE",
+      "expected_category": "INTERNET_OUTAGE",
+      "department": "Technical Support",
+      "expected_department": "Technical Support",
+      "review": true,
+      "reasons": [
+        "unlinked_organization_entity"
+      ],
+      "translation_returned": true,
+      "facts_preserved": false,
+      "latency_ms": 1296.443366999938
+    },
+    {
+      "case": 14,
+      "language": "te",
+      "detected": "te",
+      "lid_source": "lingua",
+      "organizations": [
+        "ShopKart"
+      ],
+      "expected_organizations": [
+        "ShopKart"
+      ],
+      "category": "DAMAGED_PRODUCT",
+      "expected_category": "DAMAGED_PRODUCT",
+      "department": "Returns & Refunds",
+      "expected_department": "Returns & Refunds",
+      "review": true,
+      "reasons": [
+        "translation_facts_need_review",
+        "category_low_confidence"
+      ],
+      "translation_returned": true,
+      "facts_preserved": false,
+      "latency_ms": 814.9982439999803
+    },
+    {
+      "case": 15,
+      "language": "te",
+      "detected": "te",
+      "lid_source": "lingua",
+      "organizations": [
+        "NovaBank"
+      ],
+      "expected_organizations": [
+        "NovaBank"
+      ],
+      "category": "UNAUTHORIZED_TRANSACTION",
+      "expected_category": "UNAUTHORIZED_TRANSACTION",
+      "department": "Transaction Support",
+      "expected_department": "Transaction Support",
+      "review": true,
+      "reasons": [
+        "confirm_organization"
+      ],
+      "translation_returned": true,
+      "facts_preserved": true,
+      "latency_ms": 1275.1125799995862
+    },
+    {
+      "case": 16,
+      "language": "hinglish",
+      "detected": "hinglish",
+      "lid_source": "romanized_hint",
+      "organizations": [
+        "ShopKart"
+      ],
+      "expected_organizations": [
+        "ShopKart"
+      ],
+      "category": "DAMAGED_PRODUCT",
+      "expected_category": "DAMAGED_PRODUCT",
+      "department": "Returns & Refunds",
+      "expected_department": "Returns & Refunds",
+      "review": true,
+      "reasons": [
+        "transliteration_unavailable",
+        "experimental_hinglish",
+        "unlinked_organization_entity"
+      ],
+      "translation_returned": true,
+      "facts_preserved": false,
+      "latency_ms": 1234.705151000071
+    },
+    {
+      "case": 17,
+      "language": "hinglish",
+      "detected": "hinglish",
+      "lid_source": "romanized_hint",
+      "organizations": [
+        "ConnectTel"
+      ],
+      "expected_organizations": [
+        "ConnectTel"
+      ],
+      "category": "INTERNET_OUTAGE",
+      "expected_category": "INTERNET_OUTAGE",
+      "department": "Technical Support",
+      "expected_department": "Technical Support",
+      "review": true,
+      "reasons": [
+        "transliteration_unavailable",
+        "experimental_hinglish",
+        "unlinked_organization_entity"
+      ],
+      "translation_returned": true,
+      "facts_preserved": false,
+      "latency_ms": 1327.8893209999296
+    },
+    {
+      "case": 18,
+      "language": "hinglish",
+      "detected": "hinglish",
+      "lid_source": "romanized_hint",
+      "organizations": [
+        "NovaBank"
+      ],
+      "expected_organizations": [
+        "NovaBank"
+      ],
+      "category": "FAILED_TRANSFER",
+      "expected_category": "FAILED_TRANSFER",
+      "department": "Transaction Support",
+      "expected_department": "Transaction Support",
+      "review": true,
+      "reasons": [
+        "transliteration_unavailable",
+        "experimental_hinglish",
+        "unlinked_organization_entity",
+        "urgency_low_confidence"
+      ],
+      "translation_returned": true,
+      "facts_preserved": false,
+      "latency_ms": 1205.6083699999363
+    }
+  ],
+  "linking": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "unknown_rejection": 1.0
+  },
+  "manual_review_rate": 1.0,
+  "department_suggestion_accuracy": 0.6875,
+  "fact_check_rate": 0.5555555555555556,
+  "translation": {
+    "pairs": 15,
+    "missing_outputs": 0,
+    "bleu": 27.42046752203129,
+    "chrf": 53.6470799949612,
+    "model": {
+      "source": "JustFrederik/nllb-200-distilled-600M-ct2-int8",
+      "revision": "302d78f00e6fdb50a1064059df7c392b735e9d05",
+      "runtime": "ctranslate2-int8"
+    }
+  }
+}
